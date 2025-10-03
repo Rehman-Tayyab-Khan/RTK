@@ -1,0 +1,12 @@
+<div class="projects-container">
+  <mat-card *ngFor="let project of projects" class="project-card">
+    <mat-card-title>{{ project.name }}</mat-card-title>
+    <mat-card-content>
+      {{ project.description }}
+    </mat-card-content>
+    <mat-card-actions>
+      <a mat-button color="primary" [href]="project.github" target="_blank">GitHub</a>
+      <a mat-button color="accent" [href]="project.demo" target="_blank">Live Demo</a>
+    </mat-card-actions>
+  </mat-card>
+</div>
