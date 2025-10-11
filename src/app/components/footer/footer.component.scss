@@ -1,0 +1,60 @@
+$black: #0a0a0a;
+$orange: #ff7a00;
+$white: #ffffff;
+$text-light: rgba(255, 255, 255, 0.85);
+$transition: all 0.3s ease;
+
+.footer {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: $text-light;
+  text-align: center;
+  padding: 25px 0;
+  position: relative;
+  z-index: 10;
+
+  .footer-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  p {
+    font-size: 0.95rem;
+    margin: 0;
+
+    span {
+      color: $orange;
+      font-weight: 600;
+    }
+  }
+
+  .social-icons {
+    display: flex;
+    gap: 18px;
+
+    a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: $orange;
+      font-size: 1rem;
+      transition: $transition;
+
+      &:hover {
+        background: $orange;
+        color: $black;
+        transform: scale(1.1);
+        box-shadow: 0 0 15px rgba($orange, 0.4);
+      }
+    }
+  }
+}

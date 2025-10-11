@@ -1,0 +1,238 @@
+// ===============================
+// THEME VARIABLES
+// ===============================
+$black: #0a0a0a;
+$orange: #ff7a00;
+$white: #ffffff;
+$glass-bg: rgba(255, 255, 255, 0.08);
+$text-light: rgba(255, 255, 255, 0.88);
+$transition: all 0.4s ease;
+
+// ===============================
+// ABOUT SECTION
+// ===============================
+.about {
+  background: linear-gradient(135deg, $black 0%, #141414 100%);
+  color: $text-light;
+  padding: 120px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+
+  .container {
+    max-width: 1100px;
+    padding: 0 20px;
+    text-align: center;
+  }
+
+  // ===============================
+  // SECTION TITLE
+  // ===============================
+  .section-title {
+    margin-bottom: 70px;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 1s ease forwards 0.3s;
+
+    h2 {
+      font-size: 3rem;
+      font-weight: 700;
+      color: $white;
+      position: relative;
+      display: inline-block;
+
+      &::after {
+        content: "";
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100px;
+        height: 3px;
+        background: $orange;
+        border-radius: 5px;
+      }
+    }
+
+    p {
+      margin-top: 15px;
+      font-size: 1.1rem;
+      opacity: 0.8;
+    }
+  }
+
+  // ===============================
+  // ABOUT TEXT
+  // ===============================
+  .about-text {
+    text-align: left;
+    animation: fadeUp 1s ease forwards 0.6s;
+    opacity: 0;
+    transform: translateY(30px);
+
+    h3 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: $white;
+
+      span {
+        color: $orange;
+      }
+    }
+
+    p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: $text-light;
+      margin-bottom: 20px;
+    }
+  }
+
+  // ===============================
+  // EXPERIENCE TIMELINE (Fixed Layout)
+  // ===============================
+  .experience-timeline {
+    margin-top: 40px;
+    padding-left: 30px;
+    border-left: 3px solid $orange;
+    position: relative;
+
+    .exp-item {
+      position: relative;
+      margin-bottom: 50px;
+      animation: fadeUp 1s ease forwards;
+      opacity: 0;
+      transform: translateY(30px);
+      display: flex;
+      align-items: flex-start;
+
+      .exp-marker {
+        position: absolute;
+        left: -10px;
+        top: 10px;
+        width: 18px;
+        height: 18px;
+        background: $orange;
+        border-radius: 50%;
+        box-shadow: 0 0 20px rgba($orange, 0.5);
+      }
+
+      .exp-content {
+        padding-left: 30px;
+
+        h4 {
+          font-size: 1.3rem;
+          color: $white;
+          font-weight: 600;
+          margin-bottom: 6px;
+        }
+
+        h5 {
+          font-size: 1.05rem;
+          color: $orange;
+          margin-bottom: 5px;
+        }
+
+        .duration {
+          font-size: 0.95rem;
+          opacity: 0.8;
+          display: inline-block;
+          margin-bottom: 10px;
+        }
+
+        p {
+          font-size: 1rem;
+          line-height: 1.7;
+          opacity: 0.85;
+        }
+      }
+    }
+  }
+
+  // ===============================
+  // EXPERIENCE SUMMARY BADGE
+  // ===============================
+  .exp-summary {
+    text-align: center;
+    margin-top: 60px;
+    animation: fadeUp 1s ease forwards 1s;
+    opacity: 0;
+    transform: translateY(30px);
+
+    h4 {
+      display: inline-block;
+      background: $glass-bg;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      color: $orange;
+      font-size: 1.4rem;
+      padding: 14px 28px;
+      border-radius: 50px;
+      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.4);
+      transition: $transition;
+
+      span {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: $white;
+        margin-right: 5px;
+      }
+
+      &:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 25px rgba($orange, 0.4);
+      }
+    }
+  }
+
+  // ===============================
+  // ANIMATION
+  // ===============================
+  @keyframes fadeUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  // ===============================
+  // RESPONSIVE DESIGN
+  // ===============================
+  @media (max-width: 768px) {
+    padding: 90px 0;
+
+    .about-text {
+      text-align: center;
+    }
+
+    .experience-timeline {
+      padding-left: 20px;
+      border-left: 2px solid $orange;
+
+      .exp-marker {
+        left: -9px;
+      }
+
+      .exp-content {
+        padding-left: 25px;
+
+        h4 {
+          font-size: 1.2rem;
+        }
+
+        h5 {
+          font-size: 1rem;
+        }
+
+        p {
+          font-size: 0.95rem;
+        }
+      }
+    }
+
+    .section-title h2 {
+      font-size: 2.4rem;
+    }
+  }
+}

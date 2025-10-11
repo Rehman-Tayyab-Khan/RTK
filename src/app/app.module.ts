@@ -19,6 +19,8 @@ import { HomeComponent } from './pages/home/home.component';
 import { AboutComponent } from './pages/about/about.component';
 import { ProjectsComponent } from './pages/projects/projects.component';
 import { ContactComponent } from './pages/contact/contact.component';
+import { SkillsComponent } from './pages/skills/skills.component';
+import { CertificatesComponent } from './pages/certificates/certificates.component';
 
 const routes: Routes = [
   { path: '', component: HomeComponent },
@@ -36,6 +38,8 @@ const routes: Routes = [
     AboutComponent,
     ProjectsComponent,
     ContactComponent,
+    SkillsComponent,
+    CertificatesComponent,
   ],
   imports: [
     BrowserModule,

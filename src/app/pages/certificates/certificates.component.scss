@@ -1,0 +1,192 @@
+// ===============================
+// THEME VARIABLES
+// ===============================
+$black: #0a0a0a;
+$orange: #ff7a00;
+$white: #ffffff;
+$glass-bg: rgba(255, 255, 255, 0.08);
+$text-light: rgba(255, 255, 255, 0.88);
+$transition: all 0.4s ease;
+
+// ===============================
+// CERTIFICATES SECTION
+// ===============================
+.certificates {
+  background: linear-gradient(135deg, $black 0%, #141414 100%);
+  color: $text-light;
+  min-height: 100vh;
+  padding: 120px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+
+  .container {
+    max-width: 1200px;
+    text-align: center;
+  }
+
+  // ===============================
+  // SECTION TITLE
+  // ===============================
+  .section-title {
+    margin-bottom: 70px;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 1s ease forwards 0.3s;
+
+    h2 {
+      font-size: 3rem;
+      font-weight: 700;
+      color: $white;
+      position: relative;
+      display: inline-block;
+
+      &::after {
+        content: "";
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100px;
+        height: 3px;
+        background: $orange;
+        border-radius: 5px;
+      }
+    }
+
+    p {
+      margin-top: 15px;
+      font-size: 1.1rem;
+      opacity: 0.8;
+    }
+  }
+
+  // ===============================
+  // CAROUSEL
+  // ===============================
+  .carousel {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+
+    .carousel-track {
+      display: flex;
+      gap: 40px;
+      animation: infiniteScroll 30s linear infinite;
+      width: calc(350px * 6 + 40px * 6); // total width for looping
+
+      &:hover {
+        animation-play-state: paused;
+      }
+    }
+  }
+
+  // ===============================
+  // CARD STYLE
+  // ===============================
+  .certificate-card {
+    flex: 0 0 350px;
+    background: $glass-bg;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 40px 30px;
+    text-align: left;
+    transition: $transition;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    position: relative;
+
+    &:hover {
+      transform: translateY(-8px);
+      border-color: rgba($orange, 0.5);
+      box-shadow: 0 0 25px rgba($orange, 0.3);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+
+      img {
+        width: 35px;
+        height: 35px;
+        object-fit: contain;
+        filter: drop-shadow(0 0 4px rgba($orange, 0.3));
+      }
+
+      h3 {
+        font-size: 1.3rem;
+        color: $orange;
+        font-weight: 600;
+        margin: 0;
+      }
+    }
+
+    .issuer {
+      font-size: 0.99rem;
+      color: rgba($white, 0.8);
+      margin-bottom: 15px;
+    }
+
+    .desc {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      opacity: 0.85;
+    }
+  }
+
+  // ===============================
+  // ANIMATIONS
+  // ===============================
+  @keyframes infiniteScroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes fadeUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  // ===============================
+  // RESPONSIVE
+  // ===============================
+  @media (max-width: 992px) {
+    .certificate-card {
+      flex: 0 0 300px;
+      padding: 30px 25px;
+    }
+
+    .section-title h2 {
+      font-size: 2.4rem;
+    }
+
+    .card-header img {
+      width: 28px;
+      height: 28px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    padding: 90px 0;
+
+    .certificate-card {
+      flex: 0 0 260px;
+      padding: 25px 20px;
+      h3 {
+        font-size: 1.1rem;
+      }
+      .desc {
+        font-size: 0.9rem;
+      }
+    }
+  }
+}

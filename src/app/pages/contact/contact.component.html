@@ -1,18 +1,71 @@
-<form (ngSubmit)="submitForm()" [formGroup]="contactForm">
-  <mat-form-field appearance="outline" class="full-width">
-    <mat-label>Name</mat-label>
-    <input matInput formControlName="name" />
-  </mat-form-field>
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-title">
+      <h2>Contact Me</h2>
+      <p>Let’s collaborate or just say hello </p>
+    </div>
 
-  <mat-form-field appearance="outline" class="full-width">
-    <mat-label>Email</mat-label>
-    <input matInput formControlName="email" />
-  </mat-form-field>
+    <div class="contact-wrapper">
+      <!-- LEFT SIDE: INFO -->
+      <div class="contact-info">
+        <h3>Get in Touch</h3>
+        <p>
+          I’m always open to discussing new projects, creative ideas, or
+          opportunities. Let’s build something impactful together.
+        </p>
 
-  <mat-form-field appearance="outline" class="full-width">
-    <mat-label>Message</mat-label>
-    <textarea matInput formControlName="message"></textarea>
-  </mat-form-field>
+        <ul class="info-list">
+          <li>
+            <i class="fas fa-envelope"></i>
+            <span>rehmantayyabkhan@gmail.com</span>
+          </li>
+          <li>
+            <i class="fas fa-phone"></i>
+            <span>+92 301 9075761</span>
+          </li>
+          <li>
+            <i class="fas fa-map-marker-alt"></i>
+            <span>Chauburji, Lahore, Pakistan</span>
+          </li>
+        </ul>
 
-  <button mat-raised-button color="primary" type="submit">Send</button>
-</form>
+        <div class="social-icons">
+          <a
+            href="https://www.linkedin.com/in/rehman-khan-"
+            target="_blank"
+            aria-label="LinkedIn"
+          >
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+          <a
+            href="https://github.com/Rehman-Tayyab-Khan"
+            target="_blank"
+            aria-label="GitHub"
+          >
+            <i class="fab fa-github"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- RIGHT SIDE: FORM -->
+      <div class="contact-form">
+        <form>
+          <div class="form-group">
+            <input type="text" placeholder="Your Name" required />
+          </div>
+          <div class="form-group">
+            <input type="email" placeholder="Your Email" required />
+          </div>
+          <div class="form-group">
+            <textarea
+              placeholder="Your Message"
+              rows="7"
+              required
+            ></textarea>
+          </div>
+          <button type="submit" class="btn-submit">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
