@@ -1,4 +1,151 @@
+// 🌈 Variables
+$black: #0a0a0a;
+$orange: #ff7a00;
+$white: #ffffff;
+$glass-bg: rgba(255, 255, 255, 0.08);
+$border-glass: rgba(255, 255, 255, 0.2);
+$transition: all 0.4s ease;
 
-.spacer {
-  flex: 1 1 auto;
+// 🌐 Navbar Styling
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background: $glass-bg;
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid $border-glass;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+  transition: $transition;
+  padding: 0.8rem 0;
+
+  // Center content horizontally
+  .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+  }
+
+  // RTK Brand
+  .navbar-brand {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: $orange;
+    text-transform: uppercase;
+    text-align: center;
+    transition: $transition;
+
+    &:hover {
+      color: $white;
+      transform: scale(1.08);
+      text-shadow: 0 0 10px $orange;
+    }
+  }
+
+  // Navigation Menu
+  .navbar-collapse {
+    display: flex !important;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .navbar-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.2rem;
+
+    .nav-item {
+      list-style: none;
+
+      .nav-link {
+        position: relative;
+        color: $white;
+        font-size: 1.05rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        transition: $transition;
+        padding: 0.5rem 0.8rem;
+
+        &:hover {
+          color: $orange;
+          transform: translateY(-2px);
+        }
+
+        &::after {
+          content: "";
+          position: absolute;
+          left: 0;
+          bottom: -4px;
+          width: 0;
+          height: 2px;
+          background-color: $orange;
+          transition: width 0.3s ease;
+        }
+
+        &:hover::after {
+          width: 100%;
+        }
+      }
+    }
+  }
+
+  // Toggler for mobile
+  .navbar-toggler {
+    border: none;
+    background-color: transparent;
+    outline: none;
+
+    .navbar-toggler-icon {
+      filter: invert(1);
+    }
+  }
+
+  // Hover glow
+  &:hover {
+    box-shadow: 0 0 20px rgba(255, 122, 0, 0.3);
+  }
+}
+
+// 🌙 Background + Typography
+body {
+  background: $black;
+  color: $white;
+  font-family: "Poppins", sans-serif;
+  padding-top: 90px; // Prevent content under navbar
+}
+
+// ✨ Smooth Scroll
+html {
+  scroll-behavior: smooth;
+}
+
+// 📱 Responsive Tweaks
+@media (max-width: 992px) {
+  .navbar {
+    .container {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+
+    .navbar-brand {
+      font-size: 1.6rem;
+      letter-spacing: 1px;
+    }
+
+    .navbar-collapse {
+      justify-content: center;
+    }
+
+    .navbar-nav {
+      flex-direction: column;
+      text-align: center;
+      gap: 0.8rem;
+    }
+  }
 }

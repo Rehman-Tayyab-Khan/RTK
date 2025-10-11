@@ -1,12 +1,43 @@
-<div class="projects-container">
-  <mat-card *ngFor="let project of projects" class="project-card">
-    <mat-card-title>{{ project.name }}</mat-card-title>
-    <mat-card-content>
-      {{ project.description }}
-    </mat-card-content>
-    <mat-card-actions>
-      <a mat-button color="primary" [href]="project.github" target="_blank">GitHub</a>
-      <a mat-button color="accent" [href]="project.demo" target="_blank">Live Demo</a>
-    </mat-card-actions>
-  </mat-card>
-</div>
+<section class="projects" id="projects">
+  <div class="container">
+    <div class="section-title">
+      <h2>Projects</h2>
+    </div>
+
+    <div class="projects-grid">
+      <div class="project-card">
+        <h3>Portfolio Website</h3>
+        <p>
+          A responsive personal portfolio website showcasing my work and skills
+          with a modern glassmorphic design.
+        </p>
+        <div class="buttons">
+          <a href="#" class="btn-outline">GitHub</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <h3>E-commerce Platform</h3>
+        <p>
+          A full-stack MEAN e-commerce app with product management, role-based
+          access, and JWT authentication.
+        </p>
+        <div class="buttons">
+          <a href="#" class="btn-outline">GitHub</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <h3>Social Media App</h3>
+        <p>
+          Real-time social platform using Angular, Node.js, MongoDB, and
+          Socket.IO with live chat and notifications.
+        </p>
+        <div class="buttons">
+          <a href="#" class="btn-outline">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+`
